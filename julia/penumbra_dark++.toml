@@ -89,59 +89,6 @@ background = "#E17782"
 foreground = "#07080B"
 background = "#E17782"
 
-[julia_rainbow_paren_1]
-foreground = "#00A8A4"
-
-[julia_rainbow_paren_2]
-foreground = "#8A90D4"
-
-[julia_rainbow_paren_3]
-foreground = "#B4A724"
-
-[julia_rainbow_paren_4]
-foreground = "#009EDB"
-
-[julia_rainbow_paren_5]
-foreground = "#62B06C"
-
-[julia_rainbow_paren_6]
-foreground = "#D88F4C"
-
-[julia_rainbow_bracket_1]
-foreground = "#00A8A4"
-
-[julia_rainbow_bracket_2]
-foreground = "#8A90D4"
-
-[julia_rainbow_bracket_3]
-foreground = "#B4A724"
-
-[julia_rainbow_bracket_4]
-foreground = "#009EDB"
-
-[julia_rainbow_bracket_5]
-foreground = "#62B06C"
-
-[julia_rainbow_bracket_6]
-foreground = "#D88F4C"
-
-[julia_rainbow_curly_1]
-foreground = "#00A8A4"
-
-[julia_rainbow_curly_2]
-foreground = "#8A90D4"
-
-[julia_rainbow_curly_3]
-foreground = "#B4A724"
-
-[julia_rainbow_curly_4]
-foreground = "#009EDB"
-
-[julia_rainbow_curly_5]
-foreground = "#62B06C"
-
-[julia_rainbow_curly_6]
-foreground = "#D88F4C"
 [shadow]
 foreground = "#575B62"
 

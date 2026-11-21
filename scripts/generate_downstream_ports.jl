@@ -98,16 +98,7 @@ end
 # =============================================================================
 
 function _render_julia_faces_toml(header::String, c::NamedTuple; extra_sections::String="")
-    rainbows = String[]
-    for kind in ("paren", "bracket", "curly")
-        for (i, col) in enumerate(c.rainbow)
-            push!(rainbows, """[julia_rainbow_$(kind)_$i]
-foreground = "$col"
-""")
-        end
-    end
-    rainbow_block = join(rainbows, "\n")
-
+    sep = isempty(extra_sections) ? "" : "\n"
     return """$header
 [julia_keyword]
 foreground = "$(c.purple)"
@@ -194,8 +185,7 @@ background = "$(c.red)"
 [julia_unpaired_parentheses]
 foreground = "$(c.error_fg)"
 background = "$(c.red)"
-
-$rainbow_block$extra_sections"""
+$sep$extra_sections"""
 end
 
 function generate_julia_theme(mode::Symbol, tier::Symbol; target_path::String, dry_run::Bool=true)
@@ -218,9 +208,7 @@ function generate_julia_theme(mode::Symbol, tier::Symbol; target_path::String, d
         blue = "#$(acc["blue"])",
         purple = "#$(acc["purple"])",
         magenta = "#$(acc["magenta"])",
-        error_fg = "#$error_fg",
-        rainbow = ("#$(acc["cyan"])", "#$(acc["purple"])", "#$(acc["yellow"])",
-                   "#$(acc["blue"])", "#$(acc["green"])", "#$(acc["orange"])")
+        error_fg = "#$error_fg"
     )
 
     extra = """
@@ -272,8 +260,7 @@ function generate_julia_ansi_theme(; target_path::String, dry_run::Bool=true)
         blue = "blue",
         purple = "magenta",
         magenta = "magenta",
-        error_fg = "black",
-        rainbow = ("cyan", "magenta", "yellow", "blue", "green", "cyan")
+        error_fg = "black"
     )
 
     header = """# SPDX-License-Identifier: MIT
