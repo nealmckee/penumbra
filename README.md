@@ -86,7 +86,7 @@ All terminal themes default to the equally spaced 6-colour ANSI palette (`penumb
 
 ### Other
 
-* **Julia REPL with OhMyREPL** add the packages `OhMyREPL.jl` and `Crayons.jl` to your base environment and include one of the scripts from [`OhMyREPL.jl/`](./OhMyREPL.jl) in your `startup.jl`
+* **Julia REPL (1.13+)** copy or symlink a theme from [`julia/`](./julia) to `~/.julia/config/faces.toml` (use [`penumbra_ansi.toml`](./julia/penumbra_ansi.toml) if your terminal auto-switches Dark/Light, as the truecolor variants use fixed hex colours loaded once at startup)
 * **Claude Code & Codex CLI** theme files in [`claude-code/`](./claude-code) and [`codex/`](./codex)
 * **Base16 & Base24** YAML schemes in [`base16/`](./base16) and [`base24/`](./base24)
 * **CSS & Design Tools** CSS custom properties in [`css/penumbra.css`](./css/penumbra.css) and GIMP/Inkscape/Krita palettes in [`gpl/`](./gpl)

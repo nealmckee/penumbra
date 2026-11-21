@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2021-2026 Neal McKee
+# Penumbra v2 -- Julia 1.13+ Native REPL Theme (Penumbra Dark++, CAM16-UCS N = 8)
+# Install: copy or symlink to ~/.julia/config/faces.toml
+
+[julia_keyword]
+foreground = "#8A90D4"
+
+[julia_macro]
+foreground = "#E17782"
+
+[julia_symbol]
+foreground = "#BE7FC4"
+
+[julia_singleton_identifier]
+foreground = "#D88F4C"
+
+[julia_type]
+foreground = "#B4A724"
+
+[julia_typedec]
+inherit = "julia_operator"
+
+[julia_comment]
+foreground = "#575B62"
+
+[julia_string]
+foreground = "#62B06C"
+
+[julia_string_delim]
+inherit = "julia_string"
+
+[julia_regex]
+foreground = "#BE7FC4"
+
+[julia_backslash_literal]
+foreground = "#BE7FC4"
+
+[julia_cmd]
+inherit = "julia_string"
+
+[julia_cmd_delim]
+inherit = "julia_cmd"
+
+[julia_char]
+foreground = "#D88F4C"
+
+[julia_char_delim]
+inherit = "julia_char"
+
+[julia_number]
+foreground = "#D88F4C"
+
+[julia_bool]
+foreground = "#D88F4C"
+
+[julia_funcall]
+foreground = "#009EDB"
+
+[julia_funcdef]
+inherit = "julia_funcall"
+
+[julia_builtin]
+foreground = "#009EDB"
+
+[julia_operator]
+foreground = "#00A8A4"
+
+[julia_broadcast]
+inherit = "julia_operator"
+
+[julia_comparator]
+inherit = "julia_operator"
+
+[julia_assignment]
+inherit = "julia_operator"
+
+[julia_opassignment]
+inherit = "julia_assignment"
+
+[julia_parentheses]
+foreground = "#A9A9A9"
+
+[julia_error]
+foreground = "#07080B"
+background = "#E17782"
+
+[julia_unpaired_parentheses]
+foreground = "#07080B"
+background = "#E17782"
+
+[julia_rainbow_paren_1]
+foreground = "#00A8A4"
+
+[julia_rainbow_paren_2]
+foreground = "#8A90D4"
+
+[julia_rainbow_paren_3]
+foreground = "#B4A724"
+
+[julia_rainbow_paren_4]
+foreground = "#009EDB"
+
+[julia_rainbow_paren_5]
+foreground = "#62B06C"
+
+[julia_rainbow_paren_6]
+foreground = "#D88F4C"
+
+[julia_rainbow_bracket_1]
+foreground = "#00A8A4"
+
+[julia_rainbow_bracket_2]
+foreground = "#8A90D4"
+
+[julia_rainbow_bracket_3]
+foreground = "#B4A724"
+
+[julia_rainbow_bracket_4]
+foreground = "#009EDB"
+
+[julia_rainbow_bracket_5]
+foreground = "#62B06C"
+
+[julia_rainbow_bracket_6]
+foreground = "#D88F4C"
+
+[julia_rainbow_curly_1]
+foreground = "#00A8A4"
+
+[julia_rainbow_curly_2]
+foreground = "#8A90D4"
+
+[julia_rainbow_curly_3]
+foreground = "#B4A724"
+
+[julia_rainbow_curly_4]
+foreground = "#009EDB"
+
+[julia_rainbow_curly_5]
+foreground = "#62B06C"
+
+[julia_rainbow_curly_6]
+foreground = "#D88F4C"
+[shadow]
+foreground = "#575B62"
+
+[repl_prompt_julia]
+foreground = "#62B06C"
+inherit = "repl_prompt"
+
+[repl_prompt_pkg]
+foreground = "#009EDB"
+inherit = "repl_prompt"
+
+[repl_prompt_shell]
+foreground = "#E17782"
+inherit = "repl_prompt"
+
+[repl_prompt_help]
+foreground = "#B4A724"
+inherit = "repl_prompt"

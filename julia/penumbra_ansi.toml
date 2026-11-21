@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2021-2026 Neal McKee
+# Penumbra v2 -- Julia 1.13+ Native REPL Theme (ANSI Adaptive, 6-color)
+# Adapts live to terminal dark/light switching when using a Penumbra terminal theme.
+# Install: copy or symlink to ~/.julia/config/faces.toml
+
+[julia_keyword]
+foreground = "magenta"
+
+[julia_macro]
+foreground = "red"
+
+[julia_symbol]
+foreground = "magenta"
+
+[julia_singleton_identifier]
+foreground = "yellow"
+
+[julia_type]
+foreground = "yellow"
+
+[julia_typedec]
+inherit = "julia_operator"
+
+[julia_comment]
+foreground = "grey"
+
+[julia_string]
+foreground = "green"
+
+[julia_string_delim]
+inherit = "julia_string"
+
+[julia_regex]
+foreground = "magenta"
+
+[julia_backslash_literal]
+foreground = "magenta"
+
+[julia_cmd]
+inherit = "julia_string"
+
+[julia_cmd_delim]
+inherit = "julia_cmd"
+
+[julia_char]
+foreground = "yellow"
+
+[julia_char_delim]
+inherit = "julia_char"
+
+[julia_number]
+foreground = "yellow"
+
+[julia_bool]
+foreground = "yellow"
+
+[julia_funcall]
+foreground = "blue"
+
+[julia_funcdef]
+inherit = "julia_funcall"
+
+[julia_builtin]
+foreground = "blue"
+
+[julia_operator]
+foreground = "cyan"
+
+[julia_broadcast]
+inherit = "julia_operator"
+
+[julia_comparator]
+inherit = "julia_operator"
+
+[julia_assignment]
+inherit = "julia_operator"
+
+[julia_opassignment]
+inherit = "julia_assignment"
+
+[julia_parentheses]
+foreground = "default"
+
+[julia_error]
+foreground = "black"
+background = "red"
+
+[julia_unpaired_parentheses]
+foreground = "black"
+background = "red"
+
+[julia_rainbow_paren_1]
+foreground = "cyan"
+
+[julia_rainbow_paren_2]
+foreground = "magenta"
+
+[julia_rainbow_paren_3]
+foreground = "yellow"
+
+[julia_rainbow_paren_4]
+foreground = "blue"
+
+[julia_rainbow_paren_5]
+foreground = "green"
+
+[julia_rainbow_paren_6]
+foreground = "cyan"
+
+[julia_rainbow_bracket_1]
+foreground = "cyan"
+
+[julia_rainbow_bracket_2]
+foreground = "magenta"
+
+[julia_rainbow_bracket_3]
+foreground = "yellow"
+
+[julia_rainbow_bracket_4]
+foreground = "blue"
+
+[julia_rainbow_bracket_5]
+foreground = "green"
+
+[julia_rainbow_bracket_6]
+foreground = "cyan"
+
+[julia_rainbow_curly_1]
+foreground = "cyan"
+
+[julia_rainbow_curly_2]
+foreground = "magenta"
+
+[julia_rainbow_curly_3]
+foreground = "yellow"
+
+[julia_rainbow_curly_4]
+foreground = "blue"
+
+[julia_rainbow_curly_5]
+foreground = "green"
+
+[julia_rainbow_curly_6]
+foreground = "cyan"

@@ -5,7 +5,7 @@
 generate_downstream_ports.jl
 
 Deterministic generator for auxiliary editor, terminal, and AI CLI theme ports:
-1. OhMyREPL.jl: `OhMyREPL.jl/Penumbra.jl`
+1. Julia REPL (native `StyledStrings` `faces.toml` for Julia 1.13+): `julia/penumbra_*.toml`
 2. Vim / Neovim: `vim/penumbra_*.vim`
 3. Helix: `helix/themes/penumbra_*.toml`
 4. iTerm2: `iTerm2/penumbra_*.itermcolors`
@@ -94,58 +94,165 @@ function tier_suffix(tier::Symbol)
 end
 
 # =============================================================================
-# 1. Julia REPL (OhMyREPL.jl)
+# 1. Julia REPL (Native StyledStrings faces.toml, Julia 1.13+)
 # =============================================================================
 
-function generate_ohmyrepl_theme(mode::Symbol, tier::Symbol; target_path::String, dry_run::Bool=true)
+function _render_julia_faces_toml(header::String, c::NamedTuple; extra_sections::String="")
+    rainbows = String[]
+    for kind in ("paren", "bracket", "curly")
+        for (i, col) in enumerate(c.rainbow)
+            push!(rainbows, """[julia_rainbow_$(kind)_$i]
+foreground = "$col"
+""")
+        end
+    end
+    rainbow_block = join(rainbows, "\n")
+
+    return """$header
+[julia_keyword]
+foreground = "$(c.purple)"
+
+[julia_macro]
+foreground = "$(c.red)"
+
+[julia_symbol]
+foreground = "$(c.magenta)"
+
+[julia_singleton_identifier]
+foreground = "$(c.orange)"
+
+[julia_type]
+foreground = "$(c.yellow)"
+
+[julia_typedec]
+inherit = "julia_operator"
+
+[julia_comment]
+foreground = "$(c.comment)"
+
+[julia_string]
+foreground = "$(c.green)"
+
+[julia_string_delim]
+inherit = "julia_string"
+
+[julia_regex]
+foreground = "$(c.magenta)"
+
+[julia_backslash_literal]
+foreground = "$(c.magenta)"
+
+[julia_cmd]
+inherit = "julia_string"
+
+[julia_cmd_delim]
+inherit = "julia_cmd"
+
+[julia_char]
+foreground = "$(c.orange)"
+
+[julia_char_delim]
+inherit = "julia_char"
+
+[julia_number]
+foreground = "$(c.orange)"
+
+[julia_bool]
+foreground = "$(c.orange)"
+
+[julia_funcall]
+foreground = "$(c.blue)"
+
+[julia_funcdef]
+inherit = "julia_funcall"
+
+[julia_builtin]
+foreground = "$(c.blue)"
+
+[julia_operator]
+foreground = "$(c.cyan)"
+
+[julia_broadcast]
+inherit = "julia_operator"
+
+[julia_comparator]
+inherit = "julia_operator"
+
+[julia_assignment]
+inherit = "julia_operator"
+
+[julia_opassignment]
+inherit = "julia_assignment"
+
+[julia_parentheses]
+foreground = "$(c.text)"
+
+[julia_error]
+foreground = "$(c.error_fg)"
+background = "$(c.red)"
+
+[julia_unpaired_parentheses]
+foreground = "$(c.error_fg)"
+background = "$(c.red)"
+
+$rainbow_block$extra_sections"""
+end
+
+function generate_julia_theme(mode::Symbol, tier::Symbol; target_path::String, dry_run::Bool=true)
     is_dark = mode == :dark
     base = BASE_TONES[tier]
     acc = ACCENTS[mode][tier][8]
-
-    scheme_name = if is_dark
-        tier == :balanced ? "Penumbra" : (tier == :contrast_plus ? "Penumbra Dark+" : "Penumbra Dark++")
-    else
-        "Penumbra Light"
-    end
+    display_name = _display_name(mode, tier)
 
     fg_comment = is_dark ? base["sky-"] : base["sky+"]
+    error_fg = is_dark ? base["shade-"] : base["sun+"]
 
-    content = """# SPDX-License-Identifier: MIT
-# Copyright (c) 2021-2026 Neal McKee
-#
-# To install in Julia REPL:
-# ] add OhMyREPL Crayons
-# Then add to ~/.julia/config/startup.jl:
+    c = (
+        text = "#$(base["sky"])",
+        comment = "#$fg_comment",
+        red = "#$(acc["red"])",
+        orange = "#$(acc["orange"])",
+        yellow = "#$(acc["yellow"])",
+        green = "#$(acc["green"])",
+        cyan = "#$(acc["cyan"])",
+        blue = "#$(acc["blue"])",
+        purple = "#$(acc["purple"])",
+        magenta = "#$(acc["magenta"])",
+        error_fg = "#$error_fg",
+        rainbow = ("#$(acc["cyan"])", "#$(acc["purple"])", "#$(acc["yellow"])",
+                   "#$(acc["blue"])", "#$(acc["green"])", "#$(acc["orange"])")
+    )
 
-try
-    @eval using OhMyREPL
-    @eval using Crayons
+    extra = """
+[shadow]
+foreground = "#$fg_comment"
 
-    import OhMyREPL: Passes.SyntaxHighlighter
+[repl_prompt_julia]
+foreground = "#$(acc["green"])"
+inherit = "repl_prompt"
 
-    # $scheme_name (CAM16-UCS Opponent Scheme, N = 8)
-    penumbra = SyntaxHighlighter.ColorScheme()
-    SyntaxHighlighter.symbol!(penumbra, crayon"#$(acc["magenta"])")
-    SyntaxHighlighter.comment!(penumbra, crayon"#$fg_comment")
-    SyntaxHighlighter.string!(penumbra, crayon"#$(acc["green"])")
-    SyntaxHighlighter.call!(penumbra, crayon"#$(acc["blue"])")
-    SyntaxHighlighter.op!(penumbra, crayon"#$(acc["cyan"])")
-    SyntaxHighlighter.keyword!(penumbra, crayon"#$(acc["purple"])")
-    SyntaxHighlighter.function_def!(penumbra, crayon"#$(acc["blue"])")
-    SyntaxHighlighter.error!(penumbra, crayon"#$(acc["red"])")
-    SyntaxHighlighter.argdef!(penumbra, crayon"#$(acc["yellow"])")
-    SyntaxHighlighter.macro!(penumbra, crayon"#$(acc["red"])")
-    SyntaxHighlighter.number!(penumbra, crayon"#$(acc["orange"])")
-    SyntaxHighlighter.text!(penumbra, crayon"#$(base["sky"])")
+[repl_prompt_pkg]
+foreground = "#$(acc["blue"])"
+inherit = "repl_prompt"
 
-    SyntaxHighlighter.add!("$scheme_name", penumbra)
-    colorscheme!("$scheme_name")
-catch e
-    @warn "Error configuring OhMyREPL $scheme_name scheme" e
-end
+[repl_prompt_shell]
+foreground = "#$(acc["red"])"
+inherit = "repl_prompt"
+
+[repl_prompt_help]
+foreground = "#$(acc["yellow"])"
+inherit = "repl_prompt"
 """
+
+    header = """# SPDX-License-Identifier: MIT
+# Copyright (c) 2021-2026 Neal McKee
+# Penumbra v2 -- Julia 1.13+ Native REPL Theme ($display_name, CAM16-UCS N = 8)
+# Install: copy or symlink to ~/.julia/config/faces.toml
+"""
+
+    content = _render_julia_faces_toml(header, c; extra_sections=extra)
     if dry_run
-        println("  [DRY RUN] OhMyREPL theme ($scheme_name) target: $target_path ($(sizeof(content)) bytes)")
+        println("  [DRY RUN] Julia REPL theme ($display_name) target: $target_path ($(sizeof(content)) bytes)")
     else
         mkpath(dirname(target_path))
         write(target_path, content)
@@ -153,11 +260,45 @@ end
     end
 end
 
-function generate_ohmyrepl(; dry_run::Bool=true)
-    generate_ohmyrepl_theme(:dark, :balanced; target_path=joinpath(@__DIR__, "..", "OhMyREPL.jl", "Penumbra.jl"), dry_run=dry_run)
-    generate_ohmyrepl_theme(:dark, :contrast_plus; target_path=joinpath(@__DIR__, "..", "OhMyREPL.jl", "Penumbra_Dark+.jl"), dry_run=dry_run)
-    generate_ohmyrepl_theme(:dark, :contrast_plus_plus; target_path=joinpath(@__DIR__, "..", "OhMyREPL.jl", "Penumbra_Dark++.jl"), dry_run=dry_run)
-    generate_ohmyrepl_theme(:light, :balanced; target_path=joinpath(@__DIR__, "..", "OhMyREPL.jl", "Penumbra_Light.jl"), dry_run=dry_run)
+function generate_julia_ansi_theme(; target_path::String, dry_run::Bool=true)
+    c = (
+        text = "default",
+        comment = "grey",
+        red = "red",
+        orange = "yellow",
+        yellow = "yellow",
+        green = "green",
+        cyan = "cyan",
+        blue = "blue",
+        purple = "magenta",
+        magenta = "magenta",
+        error_fg = "black",
+        rainbow = ("cyan", "magenta", "yellow", "blue", "green", "cyan")
+    )
+
+    header = """# SPDX-License-Identifier: MIT
+# Copyright (c) 2021-2026 Neal McKee
+# Penumbra v2 -- Julia 1.13+ Native REPL Theme (ANSI Adaptive, 6-color)
+# Adapts live to terminal dark/light switching when using a Penumbra terminal theme.
+# Install: copy or symlink to ~/.julia/config/faces.toml
+"""
+
+    content = _render_julia_faces_toml(header, c)
+    if dry_run
+        println("  [DRY RUN] Julia REPL theme (ANSI Adaptive) target: $target_path ($(sizeof(content)) bytes)")
+    else
+        mkpath(dirname(target_path))
+        write(target_path, content)
+        println("  [WRITTEN] $target_path")
+    end
+end
+
+function generate_julia_repl(; dry_run::Bool=true)
+    generate_julia_theme(:dark, :balanced; target_path=joinpath(@__DIR__, "..", "julia", "penumbra_dark.toml"), dry_run=dry_run)
+    generate_julia_theme(:dark, :contrast_plus; target_path=joinpath(@__DIR__, "..", "julia", "penumbra_dark+.toml"), dry_run=dry_run)
+    generate_julia_theme(:dark, :contrast_plus_plus; target_path=joinpath(@__DIR__, "..", "julia", "penumbra_dark++.toml"), dry_run=dry_run)
+    generate_julia_theme(:light, :balanced; target_path=joinpath(@__DIR__, "..", "julia", "penumbra_light.toml"), dry_run=dry_run)
+    generate_julia_ansi_theme(; target_path=joinpath(@__DIR__, "..", "julia", "penumbra_ansi.toml"), dry_run=dry_run)
 end
 
 # =============================================================================
@@ -1842,9 +1983,9 @@ function main(; dry_run::Bool=true)
     println("PENUMBRA V2 DOWNSTREAM PORTS GENERATOR (dry_run = $dry_run)")
     println("="^80)
 
-    # 1. OhMyREPL.jl
+    # 1. Julia REPL (native faces.toml)
     println("\n[Julia REPL]")
-    generate_ohmyrepl(dry_run=dry_run)
+    generate_julia_repl(dry_run=dry_run)
 
     # 2-7 & 11-16. Multi-tier editor, terminal, and AI CLI ports
     multi_tier_targets = [
