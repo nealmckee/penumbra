@@ -67,7 +67,8 @@ Use the default (`balanced`) themes for typical indoor lighting, and `contrast+`
 ### Editors and IDEs
 
 * **VS Code** available from the [extension marketplace](https://marketplace.visualstudio.com/items?itemName=PenumbraTheme.penumbra), [Open VSX](https://open-vsx.org/extension/PenumbraTheme/penumbra) or its own [repository](https://github.com/nealmckee/penumbra_vscode)
-* **Vim / Neovim** colour scheme files in [`vim/`](./vim)
+* **Zed** available from the [Zed Extensions Registry](https://zed.dev/extensions) (`zed: extensions`, search `Penumbra`) or [jbisits/penumbra-zed](https://github.com/jbisits/penumbra-zed)
+* **Vim / Neovim** colour scheme files in [`vim/`](./vim), or the Neovim plugin [jbisits/penumbra.nvim](https://github.com/jbisits/penumbra.nvim)
 * **Helix** theme files in [`helix/themes/`](./helix/themes)
 * **Sublime Text / TextMate (`tmTheme`)** theme files in [`tmtheme/`](./tmtheme) (also compatible with `bat` and `delta`)
 
@@ -75,9 +76,9 @@ Use the default (`balanced`) themes for typical indoor lighting, and `contrast+`
 
 All terminal themes default to the equally spaced 6-colour ANSI palette (`penumbra_dark`, `penumbra_dark+`, `penumbra_dark++`, `penumbra_light`) and also include semantic variants (`*_semantic6`, or `(Semantic 6)` in Windows Terminal) that map the six standard ANSI slots directly to the corresponding colours of the 8-colour syntax palette:
 
-* **iTerm2** import `.itermcolors` files from [`iTerm2/`](./iTerm2) in the preferences pane
+* **iTerm2** available in [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) ([terminalthemes.com](https://terminalthemes.com)), or import `.itermcolors` files from [`iTerm2/`](./iTerm2) in the preferences pane
 * **Ghostty** theme files in [`ghostty/themes/`](./ghostty/themes)
-* **Kitty** configuration files in [`kitty/`](./kitty)
+* **Kitty** available in [kitty-themes](https://github.com/kovidgoyal/kitty-themes) (`kitten themes`), or configuration files in [`kitty/`](./kitty)
 * **Alacritty** configuration files in [`alacritty/`](./alacritty)
 * **WezTerm** colour scheme files in [`wezterm/colors/`](./wezterm/colors)
 * **Warp** theme files in [`warp/themes/`](./warp/themes)
@@ -86,9 +87,10 @@ All terminal themes default to the equally spaced 6-colour ANSI palette (`penumb
 
 ### Other
 
+* **Obsidian** available in Obsidian's Community Themes (*Appearance → Themes → Manage*, search `Penumbra`) or [jbisits/penumbra-obsidian-theme](https://github.com/jbisits/penumbra-obsidian-theme)
 * **Julia REPL (1.13+)** copy or symlink a theme from [`julia/`](./julia) to `~/.julia/config/faces.toml` (use [`penumbra_ansi.toml`](./julia/penumbra_ansi.toml) if your terminal auto-switches Dark/Light, as the truecolor variants use fixed hex colours loaded once at startup)
 * **Claude Code & Codex CLI** theme files in [`claude-code/`](./claude-code) and [`codex/`](./codex)
-* **Base16 & Base24** YAML schemes in [`base16/`](./base16) and [`base24/`](./base24)
+* **Base16 & Base24** available in [tinted-theming/schemes](https://github.com/tinted-theming/schemes) ([Tinted Gallery](https://tinted-theming.github.io/tinted-gallery/)), or YAML schemes in [`base16/`](./base16) and [`base24/`](./base24)
 * **CSS & Design Tools** CSS custom properties in [`css/penumbra.css`](./css/penumbra.css) and GIMP/Inkscape/Krita palettes in [`gpl/`](./gpl)
 
 ## Intended Usage
